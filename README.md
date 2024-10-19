@@ -1,2 +1,3 @@
-# personal-website
-Hosting everything related to my website (infra, content, code, etc...)
+# Dinis' Personal Website
+
+In this repository I'll keep everything needed to get my personal website up and running.
