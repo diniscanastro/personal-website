@@ -1,0 +1,3 @@
+[submodule "Website/dinis-blog/themes/typo"]
+	path = Website/dinis-blog/themes/typo
+	url = https://github.com/tomfran/typo.git
