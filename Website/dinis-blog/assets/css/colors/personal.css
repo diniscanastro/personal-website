@@ -1,0 +1,7 @@
+:root {
+    --content-primary: rgb(68, 68, 68);
+    --content-secondary: rgb(64, 67, 90);
+    --background: rgb(226, 225, 219);
+    --code-background: rgb(41, 51, 66);
+    --code-border: rgb(71, 71, 71);
+}
