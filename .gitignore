@@ -35,3 +35,18 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+# Hugo stuff
+# Generated files by hugo
+Website/dinis-blog/public/
+Website/dinis-blog/resources/_gen/
+Website/dinis-blog/assets/jsconfig.json
+Website/dinis-blog/hugo_stats.json
+
+# Executable may be added to repository
+Website/dinis-blog/hugo.exe
+Website/dinis-blog/hugo.darwin
+Website/dinis-blog/hugo.linux
+
+# Temporary lock file while building
+Website/dinis-blog/.hugo_build.lock
