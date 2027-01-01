@@ -56,7 +56,7 @@
 html { background: var(--bg); scrollbar-color: var(--border) var(--bg); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 1rem 2rem;
   max-width: var(--width);
   color: var(--text);
   font: var(--font-size)/1.6 var(--mono);
@@ -90,6 +90,7 @@ a:hover, a:focus-visible { background: var(--fg); color: var(--bg); text-decorat
 .topbar nav a { padding: 0 .5ch; }
 .topbar [aria-current] { background: var(--fg); color: var(--bg); }
 footer { margin: 2rem 0 1rem; text-align: center; font-size: .85rem; color: var(--muted); }
+footer p { max-width: 70ch; margin: 0 auto .5rem; }
 
 /* ---------- Panes ---------- */
 .pane { position: relative; min-width: 0; margin: 1.75rem 0 0; padding: 1.75rem 1.25rem 1.25rem; border: 1px solid var(--border); }

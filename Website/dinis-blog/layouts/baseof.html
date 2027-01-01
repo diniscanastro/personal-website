@@ -9,6 +9,6 @@
   <main id="main">
     {{ block "main" . }}{{ end }}
   </main>
-  {{ with site.Params.footer }}<footer>{{ . | markdownify }}</footer>{{ end }}
+  {{ if .IsHome }}{{ with site.Params.privacyNote }}<footer><p>{{ . | markdownify }}</p></footer>{{ end }}{{ end }}
 </body>
 </html>

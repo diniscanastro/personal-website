@@ -16,8 +16,8 @@ description = "A Tech Blog"
 prompt = "dinis@canastro.xyz"
 # Number of posts on the homepage
 homePosts = 5
-# Markdown
-footer = "Made with ❤️ by myself using [Hugo](https://gohugo.io/)"
+# Homepage footer, in Markdown
+privacyNote = "Psst: this site collects anonymous stats, like your country and device type. I have no idea who you are, I just need proof that it’s not only me refreshing the page."
 
 [[params.social]]
 name = "linkedin"
