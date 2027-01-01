@@ -22,9 +22,13 @@
         <div><dt>Links:</dt><dd>{{ range . }}<a href="{{ .url | relURL }}" {{ if .download }}download{{ else }}rel="me"{{ end }}>{{ .name }}</a> {{ end }}</dd></div>
         {{ end }}
       </dl>
+      {{/* The white rabbit hides in one of the .blank lines */}}
+      <div class="blank"></div>
       <p class="swatches" aria-hidden="true"></p>
+      <div class="blank"></div>
     </div>
   </div>
+  <div class="blank"></div>
   <div class="bio">
     <h1>{{ .Title }}<span class="cursor" aria-hidden="true"></span></h1>
     {{ .Content }}
@@ -53,5 +57,5 @@
   {{ end }}
 </div>
 
-{{ with resources.Get "js/matrix.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{ range slice "js/matrix.js" "js/lights.js" }}{{ with resources.Get . | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
 {{ end }}

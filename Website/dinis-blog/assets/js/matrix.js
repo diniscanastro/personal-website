@@ -1,34 +1,38 @@
-// Easter egg: click the name on the homepage a few times quickly.
+// Easter egg: a white rabbit hides in an empty line of the neofetch pane. Clicking it starts
+// the rain and unlocks the green theme.
 (() => {
   // ---------- Easy things to change ----------
-  const CLICKS = 3;
   const SECONDS = 5;  // total, including the fade out
   const SPEED = 20;   // characters each column falls per second
   const SIZE = 18;    // character size in pixels
   const CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモラリルレロワン0123456789:.=*+-<>";
 
-  const MAX_GAP = 500; // milliseconds allowed between clicks
-  const FADE = 0.8;    // seconds
+  const FADE = 0.8;   // seconds
 
-  const name = document.querySelector(".info-name");
-  if (!name) return;
+  // Always green, whatever the theme
+  const BG = "#0d180a", FG = "#7fee64", HEAD = "#cfe8c6";
 
-  let clicks = 0, lastClick = -Infinity, stop = null;
+  const lines = document.querySelectorAll(".blank");
+  if (!lines.length) return;
 
-  // Repeated clicks would otherwise select the name
-  name.addEventListener("mousedown", (event) => { if (event.detail > 1) event.preventDefault(); });
-  name.addEventListener("click", () => {
-    const now = performance.now();
-    clicks = now - lastClick <= MAX_GAP ? clicks + 1 : 1;
-    lastClick = now;
-    if (clicks < CLICKS) return;
-    clicks = 0;
-    if (!stop && !matchMedia("(prefers-reduced-motion: reduce)").matches) rain();
+  let stop = null;
+
+  // A different empty line and position on every visit
+  const rabbit = document.createElement("button");
+  rabbit.type = "button";
+  rabbit.className = "rabbit";
+  rabbit.textContent = "(\\_/)";
+  rabbit.setAttribute("aria-label", "White rabbit");
+  rabbit.style.left = `calc(${Math.random()} * (100% - 5ch))`;
+  lines[Math.floor(Math.random() * lines.length)].append(rabbit);
+
+  rabbit.addEventListener("click", () => {
+    if (stop) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.unlockTheme("green");
+    else rain();
   });
 
   function rain() {
-    const colors = getComputedStyle(document.documentElement);
-    const bg = colors.getPropertyValue("--bg"), fg = colors.getPropertyValue("--fg"), head = colors.getPropertyValue("--text");
     const width = innerWidth, height = innerHeight, scale = devicePixelRatio || 1;
 
     const canvas = document.createElement("canvas");
@@ -48,15 +52,15 @@
 
     function step() {
       ctx.globalAlpha = 0.09; // older characters fade into the background
-      ctx.fillStyle = bg;
+      ctx.fillStyle = BG;
       ctx.fillRect(0, 0, width, height);
       ctx.globalAlpha = 1;
       drops.forEach((drop, i) => {
-        ctx.fillStyle = fg;
+        ctx.fillStyle = FG;
         ctx.fillText(drop.char, i * SIZE, drop.row * SIZE);
         drop.row++;
         drop.char = random();
-        ctx.fillStyle = head;
+        ctx.fillStyle = HEAD;
         ctx.fillText(drop.char, i * SIZE, drop.row * SIZE);
         if (drop.row > rows && Math.random() < 0.1) drop.row = 0;
       });
@@ -79,6 +83,7 @@
       stop = null;
       canvas.remove();
       removeEventListener("keydown", onKey);
+      window.unlockTheme("green");
     };
     addEventListener("keydown", onKey);
     canvas.addEventListener("click", () => stop?.());

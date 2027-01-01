@@ -1,21 +1,5 @@
 /* ---------- Easy things to change ---------- */
 :root {
-  --bg: #0d180a;
-  --bg-raised: #14240f;   /* code blocks */
-  --fg: #7fee64;          /* headings, links, borders of active things */
-  --text: #cfe8c6;        /* paragraphs */
-  --muted: #8fb584;       /* dates, summaries */
-  --border: #3f7a31;
-  --ascii-dim: #4f9a3d;   /* darker parts of the donut and ASCII art */
-  --selection: #2d5524;
-  --highlight: #21401a;   /* highlighted code lines */
-  --accent-1: #f2d16b;
-  --accent-2: #7cc7ff;
-  --accent-3: #ff9e7a;
-  --name: var(--fg);      /* name in the neofetch pane */
-  --label: var(--fg);     /* "Role:", "From:"... */
-  --swatches: var(--fg) 0 16.7%, var(--text) 0 33.3%, var(--border) 0 50%, var(--accent-1) 0 66.7%, var(--accent-2) 0 83.3%, var(--accent-3) 0 100%;
-
   --mono: "Monaspace", ui-monospace, monospace;
   --serif: "Literata", Georgia, serif;
   --font-size: 16px;
@@ -23,24 +7,77 @@
   --reading-width: 44rem; /* post text */
 }
 
-/* Second palette, chosen with the switch in the top bar */
-[data-theme="tokyo"] {
+/* Themes. Their names, hints and texts are in content/themes/_index.md */
+:root, [data-theme="tokyo"] {
   --bg: #24283b;
-  --bg-raised: #1f2335;
-  --fg: #7aa2f7;
-  --text: #c0caf5;
-  --muted: #9aa5ce;
+  --bg-raised: #1f2335;   /* code blocks */
+  --fg: #7aa2f7;          /* headings, links, borders of active things */
+  --text: #c0caf5;        /* paragraphs */
+  --muted: #9aa5ce;       /* dates, summaries */
   --border: #565f89;
-  --ascii-dim: #565f89;
   --selection: #3d59a1;
-  --highlight: #2b3553;
+  --highlight: #2b3553;   /* highlighted code lines */
   --accent-1: #9ece6a;
   --accent-2: #7dcfff;
   --accent-3: #ff9e64;
-  --name: #9ece6a;
-  --label: #e0af68;
+  --name: #9ece6a;        /* name in the neofetch pane */
+  --label: #e0af68;       /* "Role:", "From:"... */
   --swatches: #f7768e 0 16.7%, #9ece6a 0 33.3%, #e0af68 0 50%, #7aa2f7 0 66.7%, #bb9af7 0 83.3%, #7dcfff 0 100%;
-  --bands: #9ece6a 0 25%, #e0af68 0 40%, #f7768e 0 60%, #bb9af7 0 80%, #7aa2f7 0; /* stripes on the donut */
+  --bands: #9ece6a 0 25%, #e0af68 0 40%, #f7768e 0 60%, #bb9af7 0 80%, #7aa2f7 0; /* stripes on the donut, top to bottom */
+}
+
+[data-theme="green"] {
+  --bg: #0d180a;
+  --bg-raised: #14240f;
+  --fg: #7fee64;
+  --text: #cfe8c6;
+  --muted: #8fb584;
+  --border: #3f7a31;
+  --selection: #2d5524;
+  --highlight: #21401a;
+  --accent-1: #f2d16b;
+  --accent-2: #7cc7ff;
+  --accent-3: #ff9e7a;
+  --name: #7fee64;
+  --label: #7fee64;
+  --swatches: #7fee64 0 16.7%, #cfe8c6 0 33.3%, #3f7a31 0 50%, #f2d16b 0 66.7%, #7cc7ff 0 83.3%, #ff9e7a 0 100%;
+  --bands: #7fee64 0 100%;
+}
+
+[data-theme="amber"] {
+  --bg: #1a1004;
+  --bg-raised: #281a08;
+  --fg: #ffb000;
+  --text: #ffdca3;
+  --muted: #cf9f55;
+  --border: #8a5c14;
+  --selection: #7a4d00;
+  --highlight: #3d2809;
+  --accent-1: #ffe08a;
+  --accent-2: #ff9d5c;
+  --accent-3: #f5c9a0;
+  --name: #ffb000;
+  --label: #ffb000;
+  --swatches: #5c3a00 0 16.7%, #8a5c14 0 33.3%, #cf8a00 0 50%, #ffb000 0 66.7%, #ffcc66 0 83.3%, #ffe8c2 0 100%;
+  --bands: #ffb000 0 100%;
+}
+
+[data-theme="outrun"] {
+  --bg: #1b0b33;
+  --bg-raised: #260f47;
+  --fg: #ff5cb0;
+  --text: #f0dcff;
+  --muted: #bd9fe0;
+  --border: #7a3fb5;
+  --selection: #8a1f7a;
+  --highlight: #431a6b;
+  --accent-1: #ffd319;
+  --accent-2: #2de2e6;
+  --accent-3: #ff901f;
+  --name: #2de2e6;
+  --label: #ffd319;
+  --swatches: #ffd319 0 16.7%, #ff901f 0 33.3%, #ff5cb0 0 50%, #d13bd6 0 66.7%, #8c4bff 0 83.3%, #2de2e6 0 100%;
+  --bands: #ffd319 0 25%, #ff901f 0 42%, #ff5c8a 0 60%, #ff3fc0 0 78%, #a45bff 0;
 }
 
 /* ---------- Fonts ---------- */
@@ -78,15 +115,7 @@ a:hover, a:focus-visible { background: var(--fg); color: var(--bg); text-decorat
 .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 0 .25rem; }
 .topbar a { text-decoration: none; }
 .prompt-name { font-weight: bold; }
-.topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2ch; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: .25rem 1ch; }
-/* Two-position rocker switch: the selected side is lit and pushed in */
-.theme-switch { display: flex; padding: 2px; border: 1px solid var(--fg); background: var(--bg-raised); box-shadow: 3px 3px 0 var(--border); color: var(--muted); font: bold .7rem/1.5 var(--mono); cursor: pointer; }
-.theme-switch[hidden] { display: none; }
-.theme-switch span { padding: 0 .6ch; }
-.theme-switch[aria-pressed="false"] span:first-child, .theme-switch[aria-pressed="true"] span:last-child { background: var(--fg); color: var(--bg); box-shadow: inset 2px 2px 0 rgb(0 0 0 / .3); }
-.theme-switch:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
-.theme-switch:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .topbar nav a { padding: 0 .5ch; }
 .topbar [aria-current] { background: var(--fg); color: var(--bg); }
 footer { margin: 2rem 0 1rem; text-align: center; font-size: .85rem; color: var(--muted); }
@@ -104,27 +133,50 @@ footer p { max-width: 70ch; margin: 0 auto .5rem; }
 
 /* ---------- Homepage bio ---------- */
 .neofetch { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
-.art { flex: 0 1 auto; max-width: 100%; }
-.ascii { max-width: 100%; margin: 0; overflow-x: auto; color: var(--ascii-dim); font: .85rem/1.2 var(--mono); font-variant-ligatures: none; }
-.ascii b { color: var(--fg); }
-/* Striped like the neofetch logo: the stripes show through the letters, and the shaded parts are tinted darker */
-[data-theme="tokyo"] .ascii { background: linear-gradient(var(--bands)); -webkit-background-clip: text; background-clip: text; color: rgb(36 40 59 / .5); }
-[data-theme="tokyo"] .ascii b { color: transparent; }
+.art { position: relative; flex: 0 1 auto; max-width: 100%; }
+/* The theme's stripes show through the letters. The shaded parts are tinted with the background. */
+.ascii { max-width: 100%; margin: 0; overflow-x: auto; background: linear-gradient(var(--bands)); -webkit-background-clip: text; background-clip: text; color: color-mix(in srgb, var(--bg) 50%, transparent); font: .85rem/1.2 var(--mono); font-variant-ligatures: none; }
+.ascii b { color: transparent; }
 .ascii-toggle { display: block; margin: .25rem auto 0; padding: 0 .5ch; border: 0; background: none; color: var(--muted); font: .8rem/1.6 var(--mono); cursor: pointer; }
 .ascii-toggle:hover, .ascii-toggle:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
 .info { flex: 1 1 20rem; min-width: 0; }
-.info-name { touch-action: manipulation; margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 1px dashed var(--border); color: var(--name); font-weight: bold; }
+.info-name { margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 1px dashed var(--border); color: var(--name); font-weight: bold; }
 .matrix { position: fixed; inset: 0; z-index: 10; width: 100%; height: 100%; }
 .info dl { margin: 0; }
 .info dl div { display: flex; gap: 1ch; }
 .info dt { flex: 0 0 10ch; color: var(--label); }
 .info dd { margin: 0; min-width: 0; }
-.swatches { width: 12rem; max-width: 100%; height: 1rem; margin: 1rem 0 0; background: linear-gradient(to right, var(--swatches)); }
-.bio { margin-top: 1.5rem; }
+.swatches { width: 12rem; max-width: 100%; height: 1rem; margin: 0; background: linear-gradient(to right, var(--swatches)); }
+.blank { position: relative; height: 1.6em; }
+.rabbit { position: absolute; top: 0; padding: 0; border: 0; background: none; color: var(--muted); font: 1rem/1.6 var(--mono); font-variant-ligatures: none; cursor: pointer; }
+.rabbit:hover, .rabbit:focus-visible { color: #fff; }
+/* Invisible, over the donut but not over [pause] */
+.donut-button { position: absolute; inset: 0 0 1.75rem; padding: 0; border: 0; background: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.lights { position: absolute; top: calc(50% - .9rem); left: 50%; width: max-content; max-width: 100%; transform: translate(-50%, -50%); padding: .6rem; border: 1px solid var(--border); background: var(--bg); text-align: center; pointer-events: none; }
+.lights div { display: flex; justify-content: center; gap: .6rem; }
+.lights i { width: 1.75rem; height: 1.75rem; border: 2px solid var(--border); border-radius: 50%; background: #111; }
+.lights .on { border-color: #ff9a9a; background: #ff1e1e; box-shadow: 0 0 12px #ff1e1e; }
+.lights p { margin: .5rem 0 0; font-size: .8rem; }
 .bio > :last-child { margin-bottom: 0; }
 .cursor { display: inline-block; width: 1ch; height: 1.1em; margin-left: .5ch; vertical-align: text-bottom; background: var(--fg); animation: blink 1.2s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+/* ---------- Themes ---------- */
+.button { padding: 0 .5ch; border: 0; background: none; color: var(--fg); font: bold 1rem/1.6 var(--mono); cursor: pointer; }
+.button:hover, .button:focus-visible, .button[aria-pressed="true"] { background: var(--fg); color: var(--bg); outline: none; }
+.button[aria-pressed="true"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.theme { padding: 1rem 1.25rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.theme h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.theme p { margin: 0 0 1rem; }
+.theme:not([data-theme]) { border-style: dashed; }
+.theme:not([data-theme]) :is(h2, p) { color: var(--muted); }
+.theme .theme-locked { margin: 0; }
+.unlock { position: fixed; inset: 0; width: min(28rem, calc(100% - 2rem)); height: fit-content; margin: auto; overflow: visible; background: var(--bg); border-color: var(--fg); color: var(--text); }
+.unlock::backdrop { background: rgb(0 0 0 / .6); }
+.unlock h2 { margin: 0 0 .75rem; font-size: 1.1rem; text-transform: uppercase; }
+.unlock-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2ch; margin: 1.5rem 0 0; }
 
 /* ---------- Lists ---------- */
 .list, .terms { list-style: none; margin: 0; padding: 0; }
@@ -180,5 +232,4 @@ code { font-family: var(--mono); font-size: .85em; }
   .pane { padding: 1.5rem .9rem 1rem; }
   .topbar nav { gap: .25rem 0; margin-left: -.5ch; font-size: .9rem; }
   .row { flex-direction: column; gap: 0; }
-  .info dt { flex-basis: 9ch; }
 }

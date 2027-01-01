@@ -13,5 +13,8 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 {{ with .OutputFormats.Get "rss" }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $title }}">{{ end }}
-<script>try { if (localStorage.getItem("theme") === "tokyo") document.documentElement.dataset.theme = "tokyo"; } catch {}</script>
+{{/* Before the page is drawn, so it doesn't flash the default colours first */}}
+<script>try { const t = localStorage.getItem("theme"); if (t && (localStorage.getItem("unlocked") || "").split(" ").includes(t)) document.documentElement.dataset.theme = t; } catch {}</script>
 {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ with site.GetPage "/themes" }}<script type="application/json" id="theme-data">{{ .Params.themes | jsonify | safeJS }}</script>{{ end }}
+{{ with resources.Get "js/themes.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}

@@ -3,7 +3,7 @@
 (() => {
   // ---------- Easy things to change ----------
   const SHADES = ".,-~:;=!*#$@"; // darkest to brightest
-  const BRIGHT = 5;              // shades from this position on use the bright green
+  const BRIGHT = 5;              // shades from this position on use the bright colour
   const SPEED = 1;               // 2 is twice as fast
   const FPS = 20;
   const COLS = 39, ROWS = 16, SIZE = 25;
@@ -56,7 +56,7 @@
   function tick(now) {
     if (paused || !visible) { running = false; return; }
     if (now - last >= 1000 / FPS - 2) {
-      elapsed += Math.min(now - last, 100) / 1000; // no jump after switching tabs
+      elapsed += Math.min(now - last, 100) / 1000 * (art.dataset.spin || 1); // no jump after switching tabs. lights.js sets the spin
       last = now;
       draw();
     }
