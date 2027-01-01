@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ $isPost := eq .Section "posts" }}
+<article class="pane">
+  <p class="pane-title">$ cat {{ if $isPost }}posts{{ else }}projects{{ end }}/{{ .File.ContentBaseName }}.md</p>
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="summary">{{ . }}</p>{{ end }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ if .Params.readTime }} · {{ .ReadingTime }} min read{{ end }}</p>
+    {{ partial "tags.html" . }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ if $isPost }}
+<nav class="pager" aria-label="Posts">
+  {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}
+  {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .LinkTitle }} →</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

@@ -1,0 +1,16 @@
+version: '3'
+
+tasks:
+  default:
+    silent: true
+    cmd: task --list
+
+  run:
+    desc: Preview the site, drafts included, at http://localhost:1313
+    cmd: hugo server -D
+
+  new:
+    desc: "Create a draft post: task new POST=my-post-name"
+    requires:
+      vars: [POST]
+    cmd: hugo new content "posts/{{.POST}}/index.md"

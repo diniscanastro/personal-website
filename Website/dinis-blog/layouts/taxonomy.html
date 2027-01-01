@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="pane">
+  <p class="pane-title">$ ls {{ .Data.Plural }}/</p>
+  <h1>{{ .Title }}</h1>
+  <ul class="terms">
+    {{ range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }}</a> <span class="count">{{ .Count }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

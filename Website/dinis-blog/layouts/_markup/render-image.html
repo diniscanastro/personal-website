@@ -1,0 +1,14 @@
+{{- /* ![Description](image.png "Caption"). Add #small to the file name for a smaller image. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- with .PageInner.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+    {{- $img = . -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<figure{{ if eq $u.Fragment "small" }} class="small"{{ end }}>
+  <img loading="lazy" src="{{ $src }}" alt="{{ .PlainText }}"{{ with $img }}{{ if ne .MediaType.SubType "svg" }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}>
+  {{ with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

@@ -1,0 +1,9 @@
+{{ $name := .File.ContentBaseName }}
+<li class="project">
+  <a class="row-title" href="{{ .RelPermalink }}">{{ $name }}/</a>
+  {{ with .Description }}<p class="summary">{{ . }}</p>{{ end }}
+  {{/* A post belongs to a project when it has the project's folder name as a category */}}
+  {{ with site.GetPage (printf "/categories/%s" $name) }}
+  <p class="related"><span aria-hidden="true">└─</span> <a href="{{ .RelPermalink }}">{{ len .Pages }} related post{{ if ne (len .Pages) 1 }}s{{ end }}</a></p>
+  {{ end }}
+</li>

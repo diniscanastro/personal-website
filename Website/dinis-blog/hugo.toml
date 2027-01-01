@@ -1,44 +1,26 @@
-baseURL = 'https://example.org/'
-languageCode = 'en-us'
+baseURL = 'https://canastro.xyz/'
+locale = 'en-us'
 title = 'Dinis Blog'
-theme = 'typo'
 
 [taxonomies]
 tag = 'tags'
+category = 'categories'
 
-# Google analytics code
-# googleAnalytics = "G-xxxxxxxxx"
+# Same post URLs as the old WordPress blog: /2023/02/10/tech-tip-1/
+[permalinks.page]
+posts = '/:year/:month/:day/:contentbasename/'
 
 [params]
-# Meta description
 description = "A Tech Blog"
-showFooter = true
-footerContent = "Made with ❤️ by myself using [Hugo](https://gohugo.io/) and [Typo](https://github.com/tomfran/typo)"
+# Shown in the top bar
+prompt = "dinis@canastro.xyz"
+# Number of posts on the homepage
+homePosts = 5
+# Homepage footer, in Markdown
+privacyNote = "Psst: this site collects anonymous stats, like your country and device type. I have no idea who you are, I just need proof that it’s not only me refreshing the page."
+# Visitor statistics, only loaded on the published site. Empty turns them off.
+cloudflareAnalyticsToken = "a376d143ad1347ce8291633fd9a8bd90"
 
-# Appearance settings
-theme = 'light'
-colorPalette = 'personal'
-hideHeader = false
-
-# Intro on main page, content is markdown
-homeIntroTitle = 'Olá!'
-homeIntroContent = """
-Sou o Dinis
-"""
-
-# Collection to display on home
-homeCollectionTitle = 'Latest'
-homeCollection = 'posts'
-
-# Lists parameters
-paginationSize = 100
-listSummaries = true
-listDateFormat = '2 Jan 2006'
-
-# Breadcrumbs
-breadcrumbs = true
-
-# Social icons
 [[params.social]]
 name = "linkedin"
 url = "https://www.linkedin.com/in/dinis-canastro-9488ba181/?locale=en_US"
@@ -47,40 +29,33 @@ url = "https://www.linkedin.com/in/dinis-canastro-9488ba181/?locale=en_US"
 name = "github"
 url = "https://github.com/diniscanastro"
 
-# Main menu pages
-[[params.menu]]
+# To update the CV, replace static/dinis-canastro-cv.pdf
+[[params.social]]
+name = "cv.pdf"
+url = "dinis-canastro-cv.pdf"
+download = true
+
+# Top bar, lowest weight first
+[[menus.main]]
 name = "home"
-url = "/"
+pageRef = "/"
+weight = 10
 
-[[params.menu]]
+[[menus.main]]
 name = "posts"
-url = "/posts"
+pageRef = "/posts"
+weight = 20
 
-[[params.menu]]
+[[menus.main]]
+name = "projects"
+pageRef = "/portfolio"
+weight = 30
+
+[[menus.main]]
 name = "tags"
-url = "/tags"
+pageRef = "/tags"
+weight = 40
 
-[[params.menu]]
-name = "about"
-url = "/about"
-
-# Syntax highligth on code blocks
-[markup]
+# Code colours are in assets/css/main.css
 [markup.highlight]
-style = 'nordic'
-
-# Giscus comments
-[params.giscus]
-enable = false
-repo = "user/repo"
-repoid = "repoId"
-category = "General"
-categoryid = "categoryId"
-mapping = "pathname"
-theme = "preferred_color_scheme"
-
-# Umami website statistics TODO: They offer a free version so it may be interesting
-[params.umami]
-enable = false
-websiteId = "unique-website-id"
-jsLocation = "http://example.org/umami.js"
+noClasses = false

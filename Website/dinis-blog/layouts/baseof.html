@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ if .IsHome }}{{ with site.Params.privacyNote }}<footer><p>{{ . | markdownify }}</p></footer>{{ end }}{{ end }}
+  {{ if hugo.IsProduction }}{{ with site.Params.cloudflareAnalyticsToken }}
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>
+  {{ end }}{{ end }}
+</body>
+</html>

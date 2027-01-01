@@ -1,0 +1,57 @@
+{{ define "main" }}
+<section class="pane">
+  <p class="pane-title">$ neofetch</p>
+  <div class="neofetch">
+    <div class="art">
+    {{ with resources.Get "ascii.txt" }}
+    {{/* Runs of # are drawn brighter than the rest. Marked before escaping, because escaped quotes contain a #. */}}
+    {{ $art := .Content | replaceRE `(#+)` "\uE000$1\uE001" }}
+    {{ $art = replace (replace (htmlEscape $art) "\uE000" "<b>") "\uE001" "</b>" }}
+    <pre class="ascii" aria-hidden="true">{{ $art | safeHTML }}</pre>
+    {{ end }}
+    {{/* Inline, so the donut replaces the art before the first paint */}}
+    {{ if .Params.donut }}{{ with resources.Get "js/donut.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}{{ end }}
+    </div>
+    <div class="info">
+      {{ with .Params.name }}<p class="info-name">{{ . }}</p>{{ end }}
+      <dl>
+        {{ range .Params.info }}
+        <div><dt>{{ .label }}:</dt><dd>{{ .value | markdownify }}</dd></div>
+        {{ end }}
+        {{ with site.Params.social }}
+        <div><dt>Links:</dt><dd>{{ range . }}<a href="{{ .url | relURL }}" {{ if .download }}download{{ else }}rel="me"{{ end }}>{{ .name }}</a> {{ end }}</dd></div>
+        {{ end }}
+      </dl>
+      <p class="swatches" aria-hidden="true"></p>
+    </div>
+  </div>
+  <div class="bio">
+    <h1>{{ .Title }}<span class="cursor" aria-hidden="true"></span></h1>
+    {{ .Content }}
+  </div>
+</section>
+
+<div class="columns">
+  {{ with site.GetPage "/portfolio" }}
+  <section class="pane" aria-label="Projects">
+    <h2 class="pane-title">$ ls projects/</h2>
+    <ul class="list">
+      {{ range .RegularPages.ByDate.Reverse }}{{ partial "project-row.html" . }}{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with site.GetPage "/posts" }}
+  {{ $count := site.Params.homePosts | default 5 }}
+  <section class="pane" aria-label="Recent posts">
+    <h2 class="pane-title">$ ls -t posts/ | head -{{ $count }}</h2>
+    <ul class="list">
+      {{ range first $count .RegularPages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+    </ul>
+    <p class="more"><a href="{{ .RelPermalink }}">all posts →</a></p>
+  </section>
+  {{ end }}
+</div>
+
+{{ with resources.Get "js/matrix.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{ end }}
