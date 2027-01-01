@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="pane">
+  <p class="pane-title">$ ls -t {{ .Title | urlize }}/</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ with .RegularPages.ByDate.Reverse }}
+  <ul class="list">
+    {{ range . }}{{ if eq .Section "portfolio" }}{{ partial "project-row.html" . }}{{ else }}{{ partial "post-row.html" . }}{{ end }}{{ end }}
+  </ul>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="pane">
+  <p class="pane-title">$ grep -l "{{ .Data.Term }}" posts/*</p>
+  <h1>#{{ .Data.Term }}</h1>
+  <ul class="list">
+    {{ range .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+  </ul>
+</section>
+{{ end }}

@@ -1,0 +1,8 @@
+<li class="row">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <div>
+    <a class="row-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{ with .Description }}<p class="summary">{{ . }}</p>{{ end }}
+    {{ partial "tags.html" . }}
+  </div>
+</li>
