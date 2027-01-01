@@ -56,6 +56,11 @@ name = "tags"
 pageRef = "/tags"
 weight = 40
 
+[[menus.main]]
+name = "themes"
+pageRef = "/themes"
+weight = 50
+
 # Code colours are in assets/css/main.css
 [markup.highlight]
 noClasses = false

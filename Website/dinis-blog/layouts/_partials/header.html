@@ -1,7 +1,5 @@
 <header class="topbar">
   <a class="prompt-name" href="{{ site.Home.RelPermalink }}">{{ site.Params.prompt }}</a>
-  <div class="topbar-right">
-  <button class="theme-switch" type="button" aria-label="Tokyo Night colours" aria-pressed="false" title="Switch colours" hidden><span>GRN</span><span>TYO</span></button>
   <nav aria-label="Main">
     {{ $page := . }}
     {{ range site.Menus.main }}
@@ -9,6 +7,4 @@
     <a href="{{ .URL }}"{{ if $active }} aria-current="{{ if eq $page .Page }}page{{ else }}true{{ end }}"{{ end }}>/{{ .Name }}</a>
     {{ end }}
   </nav>
-  </div>
-  {{ with resources.Get "js/theme.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}
 </header>

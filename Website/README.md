@@ -29,7 +29,22 @@ The folder name and date set the URL: `/2026/01/31/my-post-name/`.
 | Neofetch lines and bio | `content/_index.md` |
 | Prompt name, number of posts, menu, social links | `hugo.toml` |
 | CV | Replace `static/dinis-canastro-cv.pdf` |
-| Colours, fonts, widths | Top of `assets/css/main.css` |
+| Fonts, widths | Top of `assets/css/main.css` |
+
+## Edit the themes
+
+Tokyo Night is the default. Visitors unlock the others, which are saved in their browser and listed at `/themes/`.
+
+| Theme | Unlocked by | Settings |
+|---|---|---|
+| Green | Clicking the white rabbit, which hides in a random empty line of the neofetch pane | Top of `assets/js/matrix.js` |
+| Amber CRT | The Konami code on any page: ↑ ↑ ↓ ↓ ← → ← → B A, or swipes and two taps | `assets/js/themes.js` |
+| OutRun | Clicking the donut, then again within 250 ms (300 on touchscreens) of the lights going out | Top of `assets/js/lights.js` |
+
+Names, hints and unlock texts are in `content/themes/_index.md`, colours at the top of `assets/css/main.css`.
+To lock everything again while testing, run `localStorage.clear()` in the browser console.
+
+## Projects
 
 Projects come from `content/portfolio` and posts from `content/posts`, newest first.
 To link a post to a project, add the project's folder name to the post's `categories`.

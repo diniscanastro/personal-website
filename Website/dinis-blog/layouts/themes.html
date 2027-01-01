@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="pane">
+  <p class="pane-title">$ ls themes/</p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <noscript><p>Unlocking themes needs JavaScript.</p></noscript>
+  {{/* Shown as locked here. themes.js opens the unlocked ones, which then use their own colours. */}}
+  <ul class="themes">
+    {{ range $i, $theme := .Params.themes }}
+    <li class="theme" data-id="{{ .id }}"{{ if not $i }} data-theme="{{ .id }}"{{ end }}>
+      <h2>{{ .name }}</h2>
+      {{ if $i }}<p class="theme-locked"><b>[LOCKED]</b> {{ .hint }}</p>{{ end }}
+      <div class="theme-open"{{ if $i }} hidden{{ end }}>
+        <p>{{ .unlocked }}</p>
+        <p class="swatches" aria-hidden="true"></p>
+        <button class="button" type="button" aria-label="Use {{ .name }}" hidden></button>
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
