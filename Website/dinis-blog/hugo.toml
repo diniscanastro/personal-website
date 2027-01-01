@@ -18,6 +18,8 @@ prompt = "dinis@canastro.xyz"
 homePosts = 5
 # Homepage footer, in Markdown
 privacyNote = "Psst: this site collects anonymous stats, like your country and device type. I have no idea who you are, I just need proof that it’s not only me refreshing the page."
+# Visitor statistics, only loaded on the published site. Empty turns them off.
+cloudflareAnalyticsToken = "a376d143ad1347ce8291633fd9a8bd90"
 
 [[params.social]]
 name = "linkedin"
@@ -26,6 +28,12 @@ url = "https://www.linkedin.com/in/dinis-canastro-9488ba181/?locale=en_US"
 [[params.social]]
 name = "github"
 url = "https://github.com/diniscanastro"
+
+# To update the CV, replace static/dinis-canastro-cv.pdf
+[[params.social]]
+name = "cv.pdf"
+url = "dinis-canastro-cv.pdf"
+download = true
 
 # Top bar, lowest weight first
 [[menus.main]]

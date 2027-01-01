@@ -7,6 +7,7 @@ categories: ["tech-tips"]
 tags: ["docker", "infrastructure"]
 showTags: true
 readTime: true
+aliases: ["/2023/02/10/tech-tip-1/"] # old WordPress address
 ---
 
 ![](techtips1.png)

@@ -7,6 +7,7 @@ categories: ["tech-tips"]
 tags: ["docker", "gpgpu", "linux", "technology", "tutorial"]
 showTags: true
 readTime: true
+aliases: ["/2025/04/07/tech-tips-installing-hip-rocm-for-gpgpu-programming-the-safe-way/"] # old WordPress address
 ---
 
 ## Brief introduction

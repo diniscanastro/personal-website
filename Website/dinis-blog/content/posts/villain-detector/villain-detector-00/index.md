@@ -7,6 +7,7 @@ categories: ["villain-detector"]
 tags: []
 showTags: true
 readTime: true
+aliases: ["/2021/10/24/villain-detector-00-planning/"] # old WordPress address
 ---
 
 ![](post_cover0.png)

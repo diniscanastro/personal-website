@@ -28,6 +28,7 @@ The folder name and date set the URL: `/2026/01/31/my-post-name/`.
 | ASCII art (`#` is drawn brighter than the rest) | `assets/ascii.txt` |
 | Neofetch lines and bio | `content/_index.md` |
 | Prompt name, number of posts, menu, social links | `hugo.toml` |
+| CV | Replace `static/dinis-canastro-cv.pdf` |
 | Colours, fonts, widths | Top of `assets/css/main.css` |
 
 Projects come from `content/portfolio` and posts from `content/posts`, newest first.

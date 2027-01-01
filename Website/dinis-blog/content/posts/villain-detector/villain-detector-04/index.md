@@ -7,6 +7,7 @@ categories: ["villain-detector"]
 tags: ["deep-learning"]
 showTags: true
 readTime: true
+aliases: ["/2021/12/17/villain-detector-04-face-recognition-part-2/"] # old WordPress address
 ---
 
 ![](face_recognition2.jpg)

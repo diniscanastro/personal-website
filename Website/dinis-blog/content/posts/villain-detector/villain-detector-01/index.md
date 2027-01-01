@@ -7,6 +7,7 @@ categories: ["villain-detector"]
 tags: ["rest-api"]
 showTags: true
 readTime: true
+aliases: ["/2021/10/24/villain-detector-metadata-retriever/"] # old WordPress address
 ---
 
 ![](post_cover1.png)

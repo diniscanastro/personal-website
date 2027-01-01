@@ -7,6 +7,7 @@ categories: ["villain-detector"]
 tags: []
 showTags: true
 readTime: true
+aliases: ["/2021/10/27/villain-detector-image-crawler/"] # old WordPress address
 ---
 
 ![](post_cover2.png)
@@ -33,7 +34,7 @@ A quick dive in the bing-image-downloader github issues and other user recently 
 pip install bing-image-downloader==1.0.4
 ```
 
-Notice: PyPI’s API is currently disabled due to being heavily loaded. This was a concern raised in the [last post](/2021/10/24/villain-detector-metadata-retriever/) when we talked about API’s and apparently they are having trouble. The way to circumvent this is to use the website to search for modules: [pypi.org](https://pypi.org/).
+Notice: PyPI’s API is currently disabled due to being heavily loaded. This was a concern raised in the [last post](/2021/10/24/villain-detector-01/) when we talked about API’s and apparently they are having trouble. The way to circumvent this is to use the website to search for modules: [pypi.org](https://pypi.org/).
 
 Something that is also common is having group photos or stitched photos with multiple persons. It made us grow wary of the results and as such we intend to implement further verification tools.
 

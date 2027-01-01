@@ -7,6 +7,7 @@ categories: ["villain-detector"]
 tags: ["data-processing", "etl"]
 showTags: true
 readTime: true
+aliases: ["/2021/11/15/villain-detector-03-face-recognition-part-1/"] # old WordPress address
 ---
 
 ![](post_cover4.png)
